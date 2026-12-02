@@ -159,7 +159,7 @@ A blank token field on a later Configure visit keeps the already stored token.
 
 The bundled `catalog_index.json` remains the fast offline baseline for TRACKED/NEW detection.
 
-For titles that are not present in that snapshot, the Lovelace card additionally reads the existing Home Assistant entity:
+For titles that are not present in that snapshot, the backend additionally reads the existing Home Assistant entity:
 
 `sensor.anime_tracker_home_feed`
 
@@ -172,7 +172,7 @@ and checks its live queue attributes:
 
 The backend subscribes to changes of the existing HA feed and re-evaluates the current results; the card renders the backend decision without independent title matching. No polling timer or additional network request. A newly imported title therefore changes from **NEW** to **TRACKED** on the next normal tracker-feed update.
 
-If the tracker feed entity is unavailable, the card simply falls back to the bundled catalog snapshot.
+If the tracker feed entity is unavailable, the backend falls back to the bundled identity and score snapshots.
 
 ## Affinity V2 Benchmark — released in v0.5.0+
 
@@ -201,7 +201,7 @@ historical compatibility but is **not used** by the V2 benchmark runtime.
 - The backend reads the live HA queue for the latest tracked score and
   exposes the source/uncertainty. No direct Supabase secrets or polling in HA.
 
-Future functional releases should pass `python tools/validate_v2.py`, the existing catalog/bundle/slot checks, Python compilation, JavaScript syntax check and a live HA smoke test of tracked / new / no-tags / + Later as applicable. Documentation-only updates do not require a HACS release or deployment.
+Future functional releases should pass `python tools/validate_v2.py`, `python tools/validate_identity.py`, `node tools/validate_identity_frontend.cjs`, the existing catalog/bundle/slot checks, Python compilation, JavaScript syntax check and a live HA smoke test of tracked / new / no-tags / + Later as applicable. Documentation-only updates do not require a HACS release or deployment.
 
 ## 0.5.2 identity fix (#7)
 
