@@ -19,6 +19,11 @@ jobs:
         run: python tools/validate_catalog.py
       - name: Validate V2 model and snapshot
         run: python tools/validate_v2.py
+      - name: Validate anime identity and import guard
+        run: python tools/validate_identity.py
+      - name: Validate frontend identity decisions
+        run: node tools/validate_identity_frontend.cjs
+
       - name: Compile Python sources
         run: python -m compileall -q custom_components tools
 

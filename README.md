@@ -2,7 +2,7 @@
 
 Samostatná Home Assistant custom integration pro rychlé ohodnocení anime podle osobního `profile-affinity` modelu.
 
-## Cíl a aktuální verze 0.5.1
+## Cíl a aktuální verze 0.5.2
 
 1. Do dashboard karty zadat celý nebo částečný název anime.
 2. Načíst až 25 výsledků AniList GraphQL API, seřadit podle shody textu kdekoli v názvu a zobrazit 15 nejbližších kandidátů s V2 skóre / označeným odhadem.
@@ -53,7 +53,7 @@ Před budoucím releasem obnov datovaný `custom_components/anime_benchmark/affi
 
 ## Stav
 
-Affinity V2 je vydán od 0.5.0 (29. 10. 2026), aktuální verze 0.5.1. Audit 2. 12. 2026 potvrdil 0.5.1 v HA mirroru, shodu runtime a V2 modelu s GitHubem a úspěšný Validate/Release workflow. Původní validační gate V1.4 (Issue #1) je překonán, nikoliv zpětně prohlášen za splněný. Audit nezahrnoval nový interaktivní LIVE test.
+Affinity V2 je vydán od 0.5.0 (29. 10. 2026), aktuální verze 0.5.2 (LIVE acceptance pending). Audit 2. 12. 2026 potvrdil 0.5.1 v HA mirroru, shodu runtime a V2 modelu s GitHubem a úspěšný Validate/Release workflow. Původní validační gate V1.4 (Issue #1) je překonán, nikoliv zpětně prohlášen za splněný. Audit nezahrnoval nový interaktivní LIVE test.
 
 
 ## Search UX od 0.2.0
@@ -79,10 +79,10 @@ The integration ships a read-only local tracker catalog exported from the canoni
 
 For each AniList candidate/result the card displays:
 
-- **TRACKED** — conservative canonical/alias franchise match exists in the tracker.
+- **TRACKED** — unique exact anime/donghua identity or AniList ID exists.
 - **NEW** — no local tracker match was found.
 
-The current fallback is intentionally conservative: exact normalized title match first, then a guarded franchise-prefix match. It does not write to the tracker.
+**REVIEW** — ambiguous identity (including prefix or exact cross-media collision); no score and no Later import. The score snapshot never supplies identity candidates.
 
 The frontend resource URL remains:
 
@@ -146,7 +146,7 @@ A blank token field on a later Configure visit keeps the already stored token.
 
 ### Safety behavior
 
-- The card exposes **+ Later** only for a final result classified as **NEW**.
+- The card exposes **+ Later** only for a final result classified as **NEW** (not REVIEW); the backend repeats the same decision.
 - The backend re-fetches the AniList record by ID before submission; metadata is not trusted from browser JS.
 - The transaction carries AniList ID, verified metadata, mapped taxonomy and benchmark audit values.
 - The tracker importer checks AniList ID first and is duplicate-safe.
@@ -170,7 +170,7 @@ and checks its live queue attributes:
 - `waiting_dub_items`
 - `waiting_release_items`
 
-The card does not add a polling timer or another database/GitHub request. Home Assistant already pushes updated state objects to the card whenever the tracker feed changes. A newly imported title therefore changes from **NEW** to **TRACKED** on the next normal tracker-feed update.
+The backend subscribes to changes of the existing HA feed and re-evaluates the current results; the card renders the backend decision without independent title matching. No polling timer or additional network request. A newly imported title therefore changes from **NEW** to **TRACKED** on the next normal tracker-feed update.
 
 If the tracker feed entity is unavailable, the card simply falls back to the bundled catalog snapshot.
 
@@ -183,10 +183,10 @@ historical compatibility but is **not used** by the V2 benchmark runtime.
   Assistant `sensor.anime_tracker_home_feed` where that franchise is present
   in Active/Later/Waiting. Otherwise the package uses
   `affinity_v2_snapshot.json`, a **dated** read-only export from Supabase PROD
-  (2026-10-29; 253 franchises / 252 scored / one deferred). This value is the
+  (2026-12-02; 256 franchises / 255 scored / one deferred). This value is the
   PROD V2 result *at snapshot time*, not an assertion that the snapshot updates
   itself. Refresh the snapshot before future Benchmark releases.
-- **TRACKED (only prefix match):** no numeric score is returned, to avoid
+- **REVIEW (only prefix match or ambiguous identity):** no numeric score is returned, to avoid
   silently assigning a different franchise's rating.
 - **NEW:** AniList genres plus a conservative curated subset of non-spoiler
   tags are mapped to the approved V2 23-genre / 56-subgenre rank registries.
@@ -198,7 +198,11 @@ historical compatibility but is **not used** by the V2 benchmark runtime.
 - **+ Later** retains GitHub immutable transaction workflow. Its benchmark
   audit metadata explicitly says `affinity-v2-prewatch-proxy` and does not
   pretend that the provisional estimate is the canonical post-import score.
-- The frontend reads the live HA queue for the latest tracked score and
+- The backend reads the live HA queue for the latest tracked score and
   exposes the source/uncertainty. No direct Supabase secrets or polling in HA.
 
 Future functional releases should pass `python tools/validate_v2.py`, the existing catalog/bundle/slot checks, Python compilation, JavaScript syntax check and a live HA smoke test of tracked / new / no-tags / + Later as applicable. Documentation-only updates do not require a HACS release or deployment.
+
+## 0.5.2 identity fix (#7)
+
+Read-only PROD exports: 109 anime/donghua identities (including known AniList IDs), 147 excluded franchises used only for exact-collision protection, 256 score rows. All 253 previous score values and rank registries are unchanged; ranks can shift as new titles enter the catalog. Known excluded identities cannot become TRACKED via the score snapshot or live feed. Live rows expose medium, not animation origin: a previously unknown franchise can only enter through an exact animated franchise-title match, never a generic content title or prefix. Ambiguous identities remain non-importable. The canonical writer's existing ID and exact-name duplicate checks remain unchanged. No PROD DML, model formula change, polling or new credential. Offline tests mock the writer and do not import a real title. Owner HACS smoke remains pending.
