@@ -65,6 +65,9 @@ async def exercise():
     await runtime.search("Suicide")
     assert len(runtime.candidates) == 2 and runtime.candidates[0]["rating"] is not None
     assert runtime.candidates[0]["score_status"] == "provisional"
+    client.search_candidates.return_value = [new, media(new.title, 3)]
+    await runtime.search(new.title)
+    assert len(runtime.candidates) == 2 and runtime.phase == "awaiting_selection"
     await runtime.search(new.title, new.raw["id"])
     assert runtime.result["catalog"]["match_type"] == "none"
     assert runtime.result["score_status"] == "provisional"

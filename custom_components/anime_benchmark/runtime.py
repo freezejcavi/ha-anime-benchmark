@@ -195,7 +195,7 @@ class BenchmarkRuntime:
                 raise LookupError(f'AniList nic nenašel pro "{query}"')
 
             exact = [item for item in found if item.match_score(query)[0] == 1.0]
-            if exact:
+            if len(exact) == 1:
                 self._set_status("matched", f"Přesná shoda: {exact[0].title}")
                 await self._score_result(exact[0], started)
                 return

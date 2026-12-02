@@ -1462,5 +1462,6 @@
     }
   ],
   "generated_at": "2026-12-02T18:50:40.153336+00:00",
-  "schema_version": 2
+  "schema_version": 1,
+  "identity_schema_version": 2
 }

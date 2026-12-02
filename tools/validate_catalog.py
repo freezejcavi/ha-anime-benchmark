@@ -5,7 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "custom_components/anime_benchmark/catalog_index.json").read_text())
-assert data["schema_version"] == 2
+assert data["schema_version"] == 1  # tracker drift-check consumer contract
+assert data["identity_schema_version"] == 2
 items, excluded = data["items"], data["excluded"]
 assert len(items) >= 105
 assert len(excluded) > 0

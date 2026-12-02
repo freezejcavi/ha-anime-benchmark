@@ -343,10 +343,7 @@ class AnimeBenchmarkCard extends HTMLElement {
     const list = Array.isArray(candidates) ? candidates : [];
     const signature = JSON.stringify(
       list.map((item) => {
-        const effectiveCatalog = this.effectiveCatalog(
-          item.catalog,
-          item.titles || [item.title]
-        );
+        const effectiveCatalog = this.effectiveCatalog(item.catalog);
         return [
           item.id,
           item.title,
@@ -388,10 +385,7 @@ class AnimeBenchmarkCard extends HTMLElement {
       const url = this.safeAniListUrl(item.anilist_url);
       const cover = item.cover_url ? `<img src="${this.esc(item.cover_url)}" alt="">` : "";
       const sub = [item.year, item.format].filter(Boolean).join(" · ");
-      const effectiveCatalog = this.effectiveCatalog(
-        item.catalog,
-        item.titles || [item.title]
-      );
+      const effectiveCatalog = this.effectiveCatalog(item.catalog);
       const catalog = this.catalogBadge(effectiveCatalog);
       const preview = this.candidatePreview(item);
       const scoreClass = preview.score == null ? "missing" : preview.proxy ? "provisional" : "canonical";
@@ -449,10 +443,7 @@ class AnimeBenchmarkCard extends HTMLElement {
       ? `<img src="${this.esc(a.cover_url)}" alt="${this.esc(a.title || "Anime cover")}" />`
       : "";
     const yearFormat = [a.year, a.format].filter(Boolean).join(" · ");
-    const effectiveCatalog = this.effectiveCatalog(
-      a.catalog,
-      a.titles || [a.title]
-    );
+    const effectiveCatalog = this.effectiveCatalog(a.catalog);
     const catalog = this.catalogBadge(effectiveCatalog);
     const isNew = effectiveCatalog && !effectiveCatalog.tracked && !effectiveCatalog.review_required;
     let laterAction = "";

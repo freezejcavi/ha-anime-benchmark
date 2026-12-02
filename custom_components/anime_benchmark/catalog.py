@@ -37,7 +37,7 @@ class CatalogIndex:
     @classmethod
     def load(cls, path: Path) -> "CatalogIndex":
         data = json.loads(path.read_text(encoding="utf-8"))
-        if data.get("schema_version") != 2:
+        if data.get("schema_version") != 1 or data.get("identity_schema_version") != 2:
             raise ValueError("Invalid anime identity registry schema")
         return cls(items=data["items"], excluded=data["excluded"])
 
