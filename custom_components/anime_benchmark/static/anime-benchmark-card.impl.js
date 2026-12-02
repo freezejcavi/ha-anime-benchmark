@@ -1,4 +1,4 @@
-const ANIME_BENCHMARK_UI_VERSION = "0.5.1";
+const ANIME_BENCHMARK_UI_VERSION = "0.5.2";
 
 class AnimeBenchmarkCard extends HTMLElement {
   setConfig(config) {
@@ -38,68 +38,19 @@ class AnimeBenchmarkCard extends HTMLElement {
     }
   }
 
-  normalizeTrackerTitle(value) {
-    return String(value ?? "")
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, " ")
-      .trim();
-  }
-
-  liveTrackerMatch(titles) {
-    const state = this._hass?.states?.["sensor.anime_tracker_home_feed"];
-    const attrs = state?.attributes || {};
-    const probes = (Array.isArray(titles) ? titles : [titles])
-      .map((value) => this.normalizeTrackerTitle(value))
-      .filter(Boolean);
-
-    if (!probes.length) return null;
-
-    const groups = [
-      attrs.active_items,
-      attrs.later_items,
-      attrs.waiting_dub_items,
-      attrs.waiting_release_items,
-    ];
-
-    for (const group of groups) {
-      if (!Array.isArray(group)) continue;
-      for (const item of group) {
-        for (const value of [item?.franchise_title, item?.content_title]) {
-          const normalized = this.normalizeTrackerTitle(value);
-          if (normalized && probes.includes(normalized)) {
-            return {
-              tracked: true,
-              canonical_title: item?.franchise_title || value,
-              matched_title: value,
-              match_type: "live_home_feed",
-              franchise_id: item?.franchise_id,
-              affinity_v2: item?.affinity_v2,
-            };
-          }
-        }
-      }
-    }
-    return null;
-  }
-
-  effectiveCatalog(catalog, titles) {
-    if (catalog?.tracked) return catalog;
-    return this.liveTrackerMatch(titles) || catalog || {
-      tracked: false,
-      match_type: "none",
-    };
+  effectiveCatalog(catalog) {
+    return catalog || { tracked: false, review_required: true, match_type: "unknown" };
   }
 
   catalogBadge(catalog) {
     if (!catalog) return "";
     const tracked = Boolean(catalog.tracked);
-    const label = tracked ? "TRACKED" : "NEW";
-    const cls = tracked ? "tracked" : "new";
-    const detail = tracked
-      ? `V trackeru: ${catalog.canonical_title || "známá franchise"} · ${catalog.match_type || "match"}`
-      : "V lokálním tracker katalogu nenalezeno";
+    const review = Boolean(catalog.review_required);
+    const label = review ? "REVIEW" : tracked ? "TRACKED" : "NEW";
+    const cls = tracked || review ? "tracked" : "new";
+    const detail = review ? "Identita vyžaduje ruční kontrolu"
+      : tracked ? `V trackeru: ${catalog.canonical_title || "známá franchise"} · ${catalog.match_type || "match"}`
+      : "V anime katalogu nenalezeno";
     return `<span class="catalog-badge ${cls}" title="${this.esc(detail)}">${label}</span>`;
   }
 
@@ -365,16 +316,10 @@ class AnimeBenchmarkCard extends HTMLElement {
   }
 
   candidatePreview(item) {
-    // The live HA feed is authoritative for exact queue-title matches.
-    // A tracked title without a live score must not inherit a NEW proxy.
-    const live = this.liveTrackerMatch(item.titles || [item.title]);
-    const liveValue = live?.affinity_v2;
-    const hasLiveScore = liveValue != null && Number.isFinite(Number(liveValue));
-    const rawScore = hasLiveScore ? Number(liveValue)
-      : (live && item.score_status === "provisional" ? null : item.rating);
+    const rawScore = item.rating;
     const score = rawScore != null && Number.isFinite(Number(rawScore))
       ? Number(rawScore) : null;
-    const proxy = !live && item.score_status === "provisional";
+    const proxy = item.score_status === "provisional";
     const type = score == null ? "bez skóre" : proxy ? "odhad" : "V2";
     const formatted = score == null ? "—" : score.toLocaleString("cs-CZ", {
       minimumFractionDigits: 2,
@@ -410,6 +355,7 @@ class AnimeBenchmarkCard extends HTMLElement {
           item.cover_url,
           item.anilist_url,
           effectiveCatalog?.tracked,
+          effectiveCatalog?.review_required,
           effectiveCatalog?.canonical_title,
           effectiveCatalog?.match_type,
           item.rating,
@@ -478,20 +424,13 @@ class AnimeBenchmarkCard extends HTMLElement {
       this._output.innerHTML = "";
       return;
     }
-    // Live HA feed supersedes bundled PROD snapshot, even for a title just
-    // imported through "+ Later". No additional network requests.
-    const liveMatch = this.liveTrackerMatch(a.titles || [a.title]);
-    const rawLiveScore = liveMatch?.affinity_v2;
-    const liveScore = rawLiveScore !== undefined && rawLiveScore !== null
-      ? Number(rawLiveScore) : null;
-    const hasLiveScore = Number.isFinite(liveScore);
-    const rawSnapshotScore = ratingState?.state &&
-      !["unknown", "unavailable"].includes(ratingState.state)
+    // The backend owns identity and updates the rating on live feed changes.
+    const rawScore = ratingState?.state && !["unknown", "unavailable"].includes(ratingState.state)
       ? Number(ratingState.state) : null;
-    const score = hasLiveScore ? liveScore : rawSnapshotScore;
+    const score = rawScore;
     const hasScore = score !== null && Number.isFinite(score);
-    const isProxy = !hasLiveScore && a.score_status === "provisional";
-    const isCanonical = hasLiveScore || a.score_status === "tracked_v2";
+    const isProxy = a.score_status === "provisional";
+    const isCanonical = a.score_status === "tracked_v2";
     const ratingText = hasScore ? score.toLocaleString("cs-CZ", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
@@ -501,9 +440,7 @@ class AnimeBenchmarkCard extends HTMLElement {
       : "";
     const ratingLabel = isCanonical ? "Affinity V2" :
       isProxy ? "V2 předběžný odhad" : "V2 — zatím nehodnoceno";
-    const ratingNote = hasLiveScore
-      ? "Kanonické V2 skóre ze živého HA feedu."
-      : (a.rating_note || "");
+    const ratingNote = a.rating_note || "";
     const anilistUrl = this.safeAniListUrl(a.anilist_url);
     const link = anilistUrl
       ? `<a href="${this.esc(anilistUrl)}" target="_blank" rel="noopener noreferrer">AniList ↗</a>`
@@ -517,7 +454,7 @@ class AnimeBenchmarkCard extends HTMLElement {
       a.titles || [a.title]
     );
     const catalog = this.catalogBadge(effectiveCatalog);
-    const isNew = effectiveCatalog && !effectiveCatalog.tracked;
+    const isNew = effectiveCatalog && !effectiveCatalog.tracked && !effectiveCatalog.review_required;
     let laterAction = "";
     if (isNew) {
       if (a.queue_status === "submitted") {

@@ -18,6 +18,9 @@ class BenchmarkRuntime:
     catalog: CatalogIndex
     writer: GitHubTransactionWriter
     live_score_getter: Callable[[str], float | None] | None = None
+    live_items_getter: Callable[[], list[dict]] | None = None
+    active_media: AniListResult | None = None
+    candidate_media: list[AniListResult] = field(default_factory=list)
     query: str = ""
     result: dict | None = None
     candidates: list[dict] = field(default_factory=list)
@@ -56,8 +59,40 @@ class BenchmarkRuntime:
     def _finish_timing(self, started: float) -> None:
         self.elapsed_ms = round((monotonic() - started) * 1000)
 
+    def _match(self, found: AniListResult) -> dict:
+        return self.catalog.match_media(found.raw, self.live_items_getter() if self.live_items_getter else [])
+
+    def refresh_live(self) -> None:
+        # One backend identity decision for the card, rating sensor and import.
+        # Re-evaluate only on the existing HA feed's state-change event.
+        if self.busy:
+            return
+        changed = False
+        if self.active_media is not None and self.result is not None:
+            catalog = self._match(self.active_media)
+            patch = {"catalog": catalog, **self._score_for_media(self.active_media, catalog)}
+            if any(self.result.get(k) != v for k, v in patch.items()):
+                self.result.update(patch)
+                changed = True
+        if self.candidate_media and self.candidates:
+            updated = [self._candidate(item) for item in self.candidate_media]
+            if updated != self.candidates:
+                self.candidates = updated
+                changed = True
+        if changed:
+            self._notify()
+
+    def _candidate(self, item: AniListResult) -> dict:
+        summary = item.summary(self.query)
+        catalog = self._match(item)
+        score = self._score_for_media(item, catalog)
+        summary["catalog"] = catalog
+        summary.update({key: score.get(key) for key in
+                        ("rating", "range_min", "range_max", "score_status", "score_source")})
+        return summary
+
     def _score_for_media(self, found: AniListResult, catalog: dict) -> dict:
-        exact_tracked = catalog.get("tracked") and catalog.get("match_type") == "exact"
+        exact_tracked = catalog.get("tracked") and catalog.get("match_type") in ("exact", "anilist_id")
         franchise_id = catalog.get("franchise_id") if exact_tracked else None
 
         if exact_tracked:
@@ -83,16 +118,16 @@ class BenchmarkRuntime:
                     )
                 ),
             }
-        elif catalog.get("tracked"):
-            # Prefix matches intentionally do not inherit another franchise's score.
+        elif catalog.get("review_required") or catalog.get("tracked"):
+            # Unconfirmed identity must never inherit another franchise's score.
             result_score = {
                 "rating": None,
                 "range_min": None,
                 "range_max": None,
-                "score_status": "ambiguous_tracked",
+                "score_status": "identity_review",
                 "score_source": "unavailable",
                 "model_version": "affinity-v2",
-                "rating_note": "Pouze přibližná shoda názvu s trackerem; skóre bez potvrzení identity neodhadujeme.",
+                "rating_note": "Nejednoznačná identita v trackeru; skóre ani import bez potvrzení identity nepovolujeme.",
             }
         else:
             result_score = self.v2.estimate_new(found.raw)
@@ -102,7 +137,9 @@ class BenchmarkRuntime:
     async def _score_result(self, found: AniListResult, started: float) -> None:
         self.candidates = []
         self._set_status("scoring", f"Vyhodnocuji Affinity V2: {found.title}")
-        catalog = self.catalog.match_media(found.raw)
+        self.active_media = found
+        self.candidate_media = []
+        catalog = self._match(found)
         result_score = self._score_for_media(found, catalog)
 
         self.result = {
@@ -138,6 +175,8 @@ class BenchmarkRuntime:
         self.busy = True
         self.elapsed_ms = None
         self.activity_log = []
+        self.active_media = None
+        self.candidate_media = []
         self._set_status("starting", f'Odesílám: "{query}"')
 
         try:
@@ -161,17 +200,8 @@ class BenchmarkRuntime:
                 await self._score_result(exact[0], started)
                 return
 
-            self.candidates = []
-            for item in found:
-                summary = item.summary(query)
-                catalog = self.catalog.match_media(item.raw)
-                score = self._score_for_media(item, catalog)
-                summary["catalog"] = catalog
-                summary.update({
-                    key: score.get(key)
-                    for key in ("rating", "range_min", "range_max", "score_status", "score_source")
-                })
-                self.candidates.append(summary)
+            self.candidate_media = list(found)
+            self.candidates = [self._candidate(item) for item in found]
             self._finish_timing(started)
             count = len(self.candidates)
             self._set_status(
@@ -186,6 +216,7 @@ class BenchmarkRuntime:
             self._set_status("error", f"Chyba po {self.elapsed_ms / 1000:.2f} s: {self.error}")
         finally:
             self.busy = False
+            self.refresh_live()
             self._notify()
 
     async def add_later(self, anilist_id: int) -> None:
@@ -201,7 +232,9 @@ class BenchmarkRuntime:
                 )
 
             found = await self.client.get_by_id(int(anilist_id))
-            catalog_match = self.catalog.match_media(found.raw)
+            catalog_match = self._match(found)
+            if catalog_match.get("review_required"):
+                raise RuntimeError("Nejednoznačná identita titulu; import vyžaduje ruční kontrolu.")
             if catalog_match.get("tracked"):
                 raise RuntimeError(
                     f"Titul je už v trackeru jako {catalog_match.get('canonical_title') or found.title}."
@@ -243,6 +276,8 @@ class BenchmarkRuntime:
                     "catalog": catalog_match,
                 }
 
+            self.active_media = found
+            self.candidate_media = []
             self.result["queue_status"] = "submitted"
             self.result["queue_transaction_id"] = transaction["transaction_id"]
             self.result["queue_commit_sha"] = transaction.get("commit_sha")
@@ -264,6 +299,7 @@ class BenchmarkRuntime:
             )
         finally:
             self.busy = False
+            self.refresh_live()
             self._notify()
 
     async def calculate(self) -> None:
