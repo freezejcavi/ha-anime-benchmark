@@ -1,49 +1,45 @@
-# Architecture
+# Architecture — Affinity V2 (v0.5.1)
 
 ## Runtime
 
-`Dashboard card -> HA entities -> AniList client -> taxonomy mapper -> local scorer -> sensor`
+`Dashboard card -> HA services -> AniList -> catalog identity -> live HA score / dated PROD snapshot / provisional NEW score -> rating sensor`
 
-Supabase není součást runtime cesty. AniList se dotazuje pouze po explicitním stisku **Vyhodnotit**.
+Supabase není součást runtime cesty. Vyhledávání a výběr kandidáta vyvolává uživatel; karta nevytváří další polling databáze.
 
 ## Model distribution
 
-`Supabase -> export_model_bundle.sql -> model_bundle.json -> GitHub -> HA integration`
+- `affinity_v2_snapshot.json`: datovaný kanonický PROD export skóre franšíz a schválených rank registrů (snapshot 2026-10-29, 253 franšíz, 252 skórovaných, jedna záměrně odložená).
+- `catalog_index.json`: lokální katalog; při inicializaci se doplňuje identitami z V2 snapshotu.
+- `sensor.anime_tracker_home_feed`: aktuální skóre pro přesnou identitu v Active/Later/Waiting, bez nového dotazu na Supabase.
+- `model_bundle.json`, `scorer.py` a export V1.4 jsou historická kompatibilita; současný runtime používá `AffinityV2Catalog` a nikoliv V1.4 scorer.
 
-Bundle nese:
-- model version
-- component weights
-- complete profile affinity rules
-- component priors
-- main-content raw-fit median
-- franchise pre-rating median
-- dashboard display transform
-- taxonomy mapping version
-- generated timestamp + rule count
+## Scoring contract
 
-## Scoring invariant
+| Situace | Výsledek |
+|---|---|
+| TRACKED, přesná identita | Kanonické skóre z živého HA feedu, jinak datovaný V2 snapshot |
+| TRACKED, přibližná prefix shoda | Bez skóre; nepřebírá se hodnocení jiné franšízy |
+| NEW, dostatek taxonomie | Podmíněný pre-watch proxy odhad s Arc=2 a rozsahem Arc=0..4 |
+| NEW, chybí žánr nebo mapovaný subžánr | Bez skóre, `insufficient_taxonomy` |
 
-Lokální scorer kopíruje `tracker.refresh_profile_affinity_v14`:
-
-1. pro jeden component + namespace + term ponechá nejsilnější matching rule,
-2. v každé komponentě seřadí hits stejně jako SQL a vezme top 3,
-3. component score = `0.75 * max(fit) + 0.25 * weighted_mean(top3)`,
-4. chybějící komponenta použije exportovaný population prior,
-5. raw fit se normalizuje produkčním main-content medianem,
-6. pre-watch franchise affinity nemá completion ani user-rating bonus,
-7. výsledek se normalizuje franchise medianem a projde dashboard display transformací.
+V2 proxy používá schválené rank registry a váhy 10/40/50 (Genre/Subgenre/Story Arc). Story Arc není z AniList ověřený: střed je pouze podmíněný odhad, nikoliv kanonický V2 výsledek; interval není statistická míra spolehlivosti. NEW neobsahuje osobní user-rating adjustment. Důvěryhodný TRACKED výsledek nemusí být pre-watch odhad.
 
 ## AniList evidence
 
-Genres se mapují deterministicky. Nejvýznamnější AniList tags mají explicitní aliasy do project taxonomy. Ostatní non-spoiler tags s rank >= 60 se předají jako slabší `project.subgenre` evidence; pokud žádné produkční pravidlo neodpovídá, nemají na výsledek žádný vliv.
+Žánry jsou omezené na schválený registr. V2 proxy mapuje pouze explicitně schválené tag aliasy v `TAG_TO_V2` s rank >= 60, vynechává adult/spoiler tagy a nedopočítává neznámou taxonomii. Cover, rok a formát slouží ke kontrole identity. Community score, popularita ani watch time nevstupují do skóre.
 
-To dovoluje využít existující regex rules bez vytváření paralelního scoring modelu.
+## Import + Later
 
-## Design rules
+`NEW -> immutable GitHub transaction -> tracker PROD writer -> Supabase`
 
-- Žádný rating z neúplného bundle.
-- Žádné IMDb/AniList community score ve výpočtu.
-- AniList `siteUrl` slouží pouze jako detailní hyperlink.
-- Cover + rok/formát slouží jako rychlá kontrola správně nalezeného titulu.
-- Chybějící komponenta používá stejný population prior jako produkční model.
-- Runtime benchmark nesmí zapisovat do tracker DB.
+HA re-fetchuje AniList záznam podle ID a neukládá databázové přihlašovací údaje. Importní payload obsahuje metadata, taxonomy signály a auditní `affinity-v2-prewatch-proxy` hodnoty. Potvrzení GitHub transakce neznamená potvrzený zápis do databáze. Kanonické skóre vzniká až v trackeru.
+
+## Validation and release
+
+`tools/validate_v2.py` kontroluje snapshot, referenční skóre, odložený titul, proxy, chybějící taxonomii a spoiler filtry. CI kontroluje také katalog, historický bundle, Python kompilaci, runtime slots a JavaScript. Před funkčním releasem obnov snapshot podle ověřeného PROD stavu a proveď odpovídající LIVE smoke test.
+
+Release marker a manifest musí souhlasit; dokumentační změny nespouštějí nový release.
+
+## Closure reconciliation (2026-12-02)
+
+Původní V1.4 validation Issue #1 je SUPERSEDED / NOT PLANNED: požadavek porovnával verzi 0.1.x s modelem V1.4, zatímco 0.5.1 používá V2 read model a explicitní NEW proxy. Validate a Release workflow pro 0.5.1 prošly; HA mirror potvrzuje 0.5.1 a identické SHA pro runtime a V2 model. Nejde o tvrzení, že původní V1.4 validační batch byl proveden, ani o novou LIVE funkční acceptance. Nové V2 závady se evidují samostatně podle konkrétní evidence.
