@@ -2,22 +2,22 @@
 
 Samostatná Home Assistant custom integration pro rychlé ohodnocení anime podle osobního `profile-affinity` modelu.
 
-## Cíl V1
+## Cíl a aktuální verze 0.5.1
 
 1. Do dashboard karty zadat celý nebo částečný název anime.
 2. Načíst až 25 výsledků AniList GraphQL API, seřadit podle shody textu kdekoli v názvu a zobrazit 15 nejbližších kandidátů s V2 skóre / označeným odhadem.
 3. Přesnou shodu rovnou ohodnotit; u nejasného názvu nechat uživatele vybrat správný titul.
 4. Převést AniList genres/tags do lokálního taxonomy vstupu.
-5. Spočítat benchmark rating lokálně podle verzovaného `model_bundle.json`.
-6. Zobrazit cover, rating, confidence, AniList odkaz, stav operace a krátký activity log.
+5. Pro TRACKED zobrazit kanonické V2 skóre z HA feedu nebo datovaného snapshotu; pro NEW vypočítat lokální předběžný V2 odhad, pokud je dostatek taxonomie.
+6. Zobrazit cover, rating, zdroj skóre, případný interval odhadu, AniList odkaz, stav operace a krátký activity log.
 
-Runtime cesta **nevolá Supabase**. Supabase je pouze source-of-truth pro export model bundle.
+Runtime cesta **nevolá Supabase**. Supabase je source of truth pro kanonický tracker a export V2 snapshotu. Zápisy + Later probíhají nepřímo přes GitHub transakce.
 
 ## Runtime architektura
 
-`Dashboard card -> HA entities -> AniList -> taxonomy mapper -> local scorer -> rating sensor`
+`Dashboard card -> HA services -> AniList -> catalog identity -> live HA score / dated V2 snapshot / NEW V2 proxy -> rating sensor`
 
-Model bundle obsahuje produkční `profile-affinity-v1.4` váhy, priory, normalizační mediany, display transformaci a kompletní affinity rules. Osobní completion/user-rating bonusy se u benchmarku záměrně nepoužívají: jde o pre-watch odhad.
+`affinity_v2_snapshot.json` obsahuje datované kanonické výsledky a schválené registry žánrů a subžánrů. Historický `model_bundle.json` (V1.4) zůstává kvůli kompatibilitě a historické validaci; V2 runtime jej ke skórování nepoužívá.
 
 ## Entity
 
@@ -25,7 +25,7 @@ Model bundle obsahuje produkční `profile-affinity-v1.4` váhy, priory, normali
 - `button.anime_benchmark_calculate`
 - `sensor.anime_benchmark_rating`
 
-## Instalace vývojové verze
+## Instalace
 
 1. HACS -> Custom repositories.
 2. Přidej `https://github.com/freezejcavi/ha-anime-benchmark` jako **Integration**.
@@ -45,21 +45,15 @@ height: 390
 
 ## Co rating znamená
 
-Výstup používá stejnou dashboard transformaci jako tracker. Minimum je `1.00`; vyšší hodnota znamená vyšší benchmark fit vůči osobnímu affinity modelu. AniList community score, popularita ani watch time do benchmarku nevstupují.
-
-`confidence` popisuje pokrytí modelových komponent dostupnou AniList evidencí. Pokud některá komponenta nemá dostatečnou evidenci, použije se stejný population prior jako v produkčním modelu.
+TRACKED při přesné identitě zobrazuje kanonické V2 skóre. NEW zobrazuje podmíněný odhad založený na dostupné taxonomii a předpokládaném Story Arc=2, s rozsahem pro Arc=0 až 4. Rozsah není statistický interval spolehlivosti. Bez dostatečné taxonomie nebo při nejednoznačné identitě se skóre nedopočítává. AniList community score, popularita ani watch time nejsou vstupy skóre.
 
 ## Model update
 
-Po změně affinity modelu v canonical tracker DB spusť `tools/export_model_bundle.sql` a nahraď:
-
-`custom_components/anime_benchmark/model_bundle.json`
-
-Pak musí projít `tools/validate_bundle.py` a CI.
+Před budoucím releasem obnov datovaný `custom_components/anime_benchmark/affinity_v2_snapshot.json` z kanonického PROD trackeru a zkontroluj schválené rank registry a počty/franšízy. Aktualizuj odpovídající fixture očekávání v `tools/validate_v2.py` podle ověřeného snapshotu; neoslabuj kontrolu bez evidence. Musí projít V2, katalogové a ostatní CI kontroly. `tools/export_model_bundle.sql` a `model_bundle.json` patří k historickému V1.4 modelu.
 
 ## Stav
 
-V1 scaffold obsahuje HA backend, vlastní dashboard card, AniList resolver, lokální scorer, model export kontrakt a CI validaci. Další gate před označením verze jako stabilní je benchmark validation batch proti titulům již známým v trackeru.
+Affinity V2 je vydán od 0.5.0 (29. 10. 2026), aktuální verze 0.5.1. Audit 2. 12. 2026 potvrdil 0.5.1 v HA mirroru, shodu runtime a V2 modelu s GitHubem a úspěšný Validate/Release workflow. Původní validační gate V1.4 (Issue #1) je překonán, nikoliv zpětně prohlášen za splněný. Audit nezahrnoval nový interaktivní LIVE test.
 
 
 ## Search UX od 0.2.0
@@ -180,7 +174,7 @@ The card does not add a polling timer or another database/GitHub request. Home A
 
 If the tracker feed entity is unavailable, the card simply falls back to the bundled catalog snapshot.
 
-## Affinity V2 Benchmark — development candidate (not yet released)
+## Affinity V2 Benchmark — released in v0.5.0+
 
 **V2 replaces the displayed V1.4 score.** The local V1.4 bundle is retained for
 historical compatibility but is **not used** by the V2 benchmark runtime.
@@ -207,7 +201,4 @@ historical compatibility but is **not used** by the V2 benchmark runtime.
 - The frontend reads the live HA queue for the latest tracked score and
   exposes the source/uncertainty. No direct Supabase secrets or polling in HA.
 
-Acceptance before release: `python tools/validate_v2.py`, the existing
-catalog/bundle/slot checks, Python compilation, JavaScript syntax check, and a
-live HA test of tracked / new / no-tags / + Later. This branch does **not**
-change the HACS release marker or auto-deploy to HA.
+Future functional releases should pass `python tools/validate_v2.py`, the existing catalog/bundle/slot checks, Python compilation, JavaScript syntax check and a live HA smoke test of tracked / new / no-tags / + Later as applicable. Documentation-only updates do not require a HACS release or deployment.
