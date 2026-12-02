@@ -1,544 +1,1467 @@
 {
-  "schema_version": 1,
   "items": [
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ec16b4ced644428e",
-      "canonical_title": "A Gatherer's Adventure in Isekai",
-      "aliases": []
+      "canonical_title": "A Gatherer's Adventure in Isekai"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_1d92ea5f600b499f",
-      "canonical_title": "A Journey Through Another World: Raising Kids While Adventuring",
-      "aliases": []
+      "canonical_title": "A Journey Through Another World: Raising Kids While Adventuring"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_02ffb6a7162640fc",
-      "canonical_title": "A Nobody's Way Up to an Exploration Hero",
-      "aliases": []
+      "canonical_title": "A Nobody's Way Up to an Exploration Hero"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_0ba55896e7714d5c",
-      "canonical_title": "A Returner's Magic Should Be Special",
-      "aliases": []
+      "canonical_title": "A Returner's Magic Should Be Special"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_498a19cbbb164644",
-      "canonical_title": "Am I Actually the Strongest?",
-      "aliases": []
+      "canonical_title": "Am I Actually the Strongest?"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_7558fa7b9b354121",
-      "canonical_title": "An Adventurer's Daily Grind at Age 29",
-      "aliases": []
+      "canonical_title": "An Adventurer's Daily Grind at Age 29"
     },
     {
-      "franchise_id": "fr_fa91aac48eba65f1",
-      "canonical_title": "Arifureta: From Commonplace to World's Strongest",
       "aliases": [
         "Arifureta Shokugyou de Sekai Saikyou",
         "ありふれた職業で世界最強"
-      ]
+      ],
+      "anilist_ids": [
+        100668
+      ],
+      "franchise_id": "fr_fa91aac48eba65f1",
+      "canonical_title": "Arifureta: From Commonplace to World's Strongest"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ac0eb274aa1d461c",
-      "canonical_title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
-      "aliases": []
+      "canonical_title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_50c9687ced834d91",
-      "canonical_title": "Ascendance of a Bookworm",
-      "aliases": []
+      "canonical_title": "Ascendance of a Bookworm"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_48c9c9c2d1d849d1",
-      "canonical_title": "Beast Tamer",
-      "aliases": []
+      "canonical_title": "Beast Tamer"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_df629caae7b949a8",
-      "canonical_title": "Berserk of Gluttony",
-      "aliases": []
+      "canonical_title": "Berserk of Gluttony"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_f73a57a8990a45dd",
-      "canonical_title": "Black Clover",
-      "aliases": []
+      "canonical_title": "Black Clover"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_a067b31771094031",
-      "canonical_title": "Black Summoner",
-      "aliases": []
+      "canonical_title": "Black Summoner"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_2370a6e06fcf47b3",
-      "canonical_title": "Bungo Stray Dogs",
-      "aliases": []
+      "canonical_title": "Bungo Stray Dogs"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_cfd2b679b6574e3f",
-      "canonical_title": "Campfire Cooking in Another World with My Absurd Skill",
-      "aliases": []
+      "canonical_title": "Campfire Cooking in Another World with My Absurd Skill"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_4d1f138c95894223",
-      "canonical_title": "Chillin’ in Another World with Level 2 Super Cheat Powers",
-      "aliases": []
+      "canonical_title": "Chillin’ in Another World with Level 2 Super Cheat Powers"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_b42ae3aab35e4b4f",
-      "canonical_title": "Clevatess",
-      "aliases": []
+      "canonical_title": "Clevatess"
     },
     {
+      "aliases": [
+        "Cyberpunk Edgerunners"
+      ],
+      "anilist_ids": [],
+      "franchise_id": "fr_20f4a45daba3f08a",
+      "canonical_title": "Cyberpunk: Edgerunners"
+    },
+    {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_c6b8182045bb44c0",
-      "canonical_title": "Daemons of the Shadow Realm",
-      "aliases": []
+      "canonical_title": "Daemons of the Shadow Realm"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_f45575b0f62340c6",
-      "canonical_title": "DARK MOON: THE BLOOD ALTAR",
-      "aliases": []
+      "canonical_title": "DARK MOON: THE BLOOD ALTAR"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_8174bebb31e84fce",
-      "canonical_title": "Death March to the Parallel World Rhapsody",
-      "aliases": []
+      "canonical_title": "Death March to the Parallel World Rhapsody"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_c29199a8af084d1c",
-      "canonical_title": "Delicious in Dungeon",
-      "aliases": []
+      "canonical_title": "Delicious in Dungeon"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_3c395594570e47fc",
-      "canonical_title": "EDENS ZERO",
-      "aliases": []
+      "canonical_title": "EDENS ZERO"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_009e79a6f2204486",
-      "canonical_title": "Even Given the Worthless \"Appraiser\" Class,  I'm Actually the Strongest",
-      "aliases": []
+      "canonical_title": "Even Given the Worthless \"Appraiser\" Class,  I'm Actually the Strongest"
     },
     {
-      "franchise_id": "fr_4654f37769a15045",
-      "canonical_title": "Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells",
       "aliases": [
         "Hazure Waku no [Joutai Ijou Skill] de Saikyou ni Natta Ore ga Subete wo Juurin Suru made",
         "ハズレ枠の【状態異常スキル】で最強になった俺がすべてを蹂躙するまで"
-      ]
+      ],
+      "anilist_ids": [
+        173694
+      ],
+      "franchise_id": "fr_4654f37769a15045",
+      "canonical_title": "Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_36ea8693403e45da",
-      "canonical_title": "Fate/strange Fake",
-      "aliases": []
+      "canonical_title": "Fate/strange Fake"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_cd361c6396a14aec",
-      "canonical_title": "Frieren: Beyond Journey's End",
-      "aliases": []
+      "canonical_title": "Frieren: Beyond Journey's End"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_e3f21bfe699f4d50",
-      "canonical_title": "Ghost in the Shell: SAC_2045",
-      "aliases": []
+      "canonical_title": "Ghost in the Shell: SAC_2045"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_10d86b316b4447b4",
-      "canonical_title": "Handyman Saitou in another world",
-      "aliases": []
+      "canonical_title": "Handyman Saitou in another world"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_62deb147904b4f1f",
-      "canonical_title": "How Not to Summon a Demon Lord",
-      "aliases": []
+      "canonical_title": "How Not to Summon a Demon Lord"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_41a12b535a4d46ad",
-      "canonical_title": "I Can't Understand What My Husband Is Saying",
-      "aliases": []
+      "canonical_title": "I Can't Understand What My Husband Is Saying"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_3103d53f7826401d",
-      "canonical_title": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too",
-      "aliases": []
+      "canonical_title": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_d25153e4753642d2",
-      "canonical_title": "I Left my A-Rank Party to Help My Former Students Reach the Dungeon Depths!",
-      "aliases": []
+      "canonical_title": "I Left my A-Rank Party to Help My Former Students Reach the Dungeon Depths!"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_1762fad4d99d4cc7",
-      "canonical_title": "I May Be a Guild Receptionist, but I’ll Solo Any Boss to Clock Out on Time",
-      "aliases": []
+      "canonical_title": "I May Be a Guild Receptionist, but I’ll Solo Any Boss to Clock Out on Time"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_796d7e3165a84510",
-      "canonical_title": "I've Been Killing Slimes For 300 Years And Maxed Out My Level",
-      "aliases": []
+      "canonical_title": "I've Been Killing Slimes For 300 Years And Maxed Out My Level"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_d53b34fb74424980",
-      "canonical_title": "Isekai Cheat Magician",
-      "aliases": []
+      "canonical_title": "Isekai Cheat Magician"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_07af88387ed841af",
-      "canonical_title": "Isekai Quartet",
-      "aliases": []
+      "canonical_title": "Isekai Quartet"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_67ed27dc96064408",
-      "canonical_title": "Jack-of-All-Trades, Party of None",
-      "aliases": []
+      "canonical_title": "Jack-of-All-Trades, Party of None"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_245aeeedd963dee0",
-      "canonical_title": "JoJo's Bizarre Adventure",
-      "aliases": []
+      "canonical_title": "JoJo's Bizarre Adventure"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_48d70c9f01d64e73",
-      "canonical_title": "Knights of Sidonia",
-      "aliases": []
+      "canonical_title": "Knights of Sidonia"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ba9d6ec6378e4b4f",
-      "canonical_title": "Konosuba - God's Blessing on This Wonderful World!",
-      "aliases": []
+      "canonical_title": "Konosuba - God's Blessing on This Wonderful World!"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_2f4073aa15fe4030",
-      "canonical_title": "Log Horizon",
-      "aliases": []
+      "canonical_title": "Log Horizon"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_9c305f59e08f4107",
-      "canonical_title": "Lord of Mysteries",
-      "aliases": []
+      "canonical_title": "Lord of Mysteries"
     },
     {
+      "aliases": [
+        "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
+        "マジカル★エクスプローラー　エロゲの友人キャラに転生したけど、ゲーム知識使って自由に生きる"
+      ],
+      "anilist_ids": [
+        169581
+      ],
+      "franchise_id": "fr_65833c1f516c0afa",
+      "canonical_title": "Magical Explorer"
+    },
+    {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_84b6d99b7f1a4e46",
-      "canonical_title": "Miss Kobayashi's Dragon Maid",
-      "aliases": []
+      "canonical_title": "Miss Kobayashi's Dragon Maid"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_2b85bc88a98d4650",
-      "canonical_title": "Mushoku Tensei: Jobless Reincarnation",
-      "aliases": []
+      "canonical_title": "Mushoku Tensei: Jobless Reincarnation"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_8a72117e34704b2f",
-      "canonical_title": "My Next Life as a Villainess: All Routes Lead to Doom!",
-      "aliases": []
+      "canonical_title": "My Next Life as a Villainess: All Routes Lead to Doom!"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_2916cf2bdc034148",
-      "canonical_title": "My Ribdiculous Reincarnation",
-      "aliases": []
+      "canonical_title": "My Ribdiculous Reincarnation"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_272fd9bbb1774624",
-      "canonical_title": "My Status as an Assassin Obviously Exceeds the Hero's",
-      "aliases": []
+      "canonical_title": "My Status as an Assassin Obviously Exceeds the Hero's"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_062de65f18564aa9",
-      "canonical_title": "My Unique Skill Makes Me OP even at Level 1",
-      "aliases": []
+      "canonical_title": "My Unique Skill Makes Me OP even at Level 1"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ab16fda5e172486d",
-      "canonical_title": "New Saga",
-      "aliases": []
+      "canonical_title": "New Saga"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_8aa79899ab254cb8",
-      "canonical_title": "NieR:Automata Ver1.1a",
-      "aliases": []
+      "canonical_title": "NieR:Automata Ver1.1a"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_30f20703e7d4493a",
-      "canonical_title": "Noblesse",
-      "aliases": []
+      "canonical_title": "Noblesse"
     },
     {
+      "aliases": [
+        "Tempal: Item no Chikara",
+        "テムパル～アイテムの力～"
+      ],
+      "anilist_ids": [
+        212888
+      ],
+      "franchise_id": "fr_af40665ec1b191c1",
+      "canonical_title": "Overgeared"
+    },
+    {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_dff0ba2a87b94fa4",
-      "canonical_title": "Overlord",
-      "aliases": []
+      "canonical_title": "Overlord"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_e91e0a08fc824aed",
-      "canonical_title": "Pacific Rim: The Black",
-      "aliases": []
+      "canonical_title": "Pacific Rim: The Black"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_5864bab7e8374bb3",
-      "canonical_title": "Parallel World Pharmacy",
-      "aliases": []
+      "canonical_title": "Parallel World Pharmacy"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_fc718450a23d7000",
-      "canonical_title": "Pokémon",
-      "aliases": []
+      "canonical_title": "Pokémon"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_5d13b96c705e40f1",
-      "canonical_title": "Possibly the Greatest Alchemist of All Time",
-      "aliases": []
+      "canonical_title": "Possibly the Greatest Alchemist of All Time"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_93d7ac635f5a4a6d",
-      "canonical_title": "Re:Monster",
-      "aliases": []
+      "canonical_title": "Re:Monster"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_a08cb1fec8554bd5",
-      "canonical_title": "Re:ZERO -Starting Life in Another World-",
-      "aliases": []
+      "canonical_title": "Re:ZERO -Starting Life in Another World-"
     },
     {
+      "aliases": [
+        "Mezametara Saikyou Soubi to Uchuusen-mochi datta node, Ikkodate Mezashite Youhei to shite Jiyuu ni Ikitai",
+        "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい"
+      ],
+      "anilist_ids": [
+        186541
+      ],
+      "franchise_id": "fr_de3071bfdf5dfa6a",
+      "canonical_title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!"
+    },
+    {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_65fb1f4e485047cf",
-      "canonical_title": "Reborn as a Vending Machine, I Now Wander the Dungeon",
-      "aliases": []
+      "canonical_title": "Reborn as a Vending Machine, I Now Wander the Dungeon"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_c21d39688a4741d6",
-      "canonical_title": "Record of Ragnarok",
-      "aliases": []
+      "canonical_title": "Record of Ragnarok"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_5dda3874306e4df5",
-      "canonical_title": "Rent-a-Girlfriend",
-      "aliases": []
+      "canonical_title": "Rent-a-Girlfriend"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_22fa0ab64a904661",
-      "canonical_title": "Restaurant to Another World",
-      "aliases": []
+      "canonical_title": "Restaurant to Another World"
     },
     {
-      "franchise_id": "fr_83efe1d993e177e0",
-      "canonical_title": "RWBY: Ice Queendom",
       "aliases": [
         "RWBY 氷雪帝国"
-      ]
+      ],
+      "anilist_ids": [],
+      "franchise_id": "fr_83efe1d993e177e0",
+      "canonical_title": "RWBY: Ice Queendom"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_a3f08e88f5174aa2",
-      "canonical_title": "Saga of Tanya the Evil",
-      "aliases": []
+      "canonical_title": "Saga of Tanya the Evil"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_954b449f003b49b7",
-      "canonical_title": "SAINT SEIYA: Knights of the Zodiac",
-      "aliases": []
+      "canonical_title": "SAINT SEIYA: Knights of the Zodiac"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_e1fc1aea1fce4aa5",
-      "canonical_title": "Scooped Up by an S-Rank Adventurer!",
-      "aliases": []
+      "canonical_title": "Scooped Up by an S-Rank Adventurer!"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_8295b686b9c14e9a",
-      "canonical_title": "Secrets of the Silent Witch",
-      "aliases": []
+      "canonical_title": "Secrets of the Silent Witch"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ae0d4773b88c43b4",
-      "canonical_title": "SHAMAN KING",
-      "aliases": []
+      "canonical_title": "SHAMAN KING"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_105c858e4a754d44",
-      "canonical_title": "Shangri-La Frontier",
-      "aliases": []
+      "canonical_title": "Shangri-La Frontier"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_63ddf2bd290d444e",
-      "canonical_title": "Skeleton Knight in Another World",
-      "aliases": []
+      "canonical_title": "Skeleton Knight in Another World"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_c946130fbc404d37",
-      "canonical_title": "So I'm a Spider, So What?",
-      "aliases": []
+      "canonical_title": "So I'm a Spider, So What?"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_e3a34d2aa2fd48cf",
-      "canonical_title": "Solo Leveling",
-      "aliases": []
+      "canonical_title": "Solo Leveling"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_6529d39e33174a01",
-      "canonical_title": "Sorcerous Stabber Orphen",
-      "aliases": []
+      "canonical_title": "Sorcerous Stabber Orphen"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_fc22b9bd7d7547aa",
-      "canonical_title": "Sweet Reincarnation",
-      "aliases": []
+      "canonical_title": "Sweet Reincarnation"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_fbcc5b51c03e4d49",
-      "canonical_title": "Sword Art Online",
-      "aliases": []
+      "canonical_title": "Sword Art Online"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_f29c513f577e4166",
-      "canonical_title": "That Time I Got Reincarnated as a Slime",
-      "aliases": []
+      "canonical_title": "That Time I Got Reincarnated as a Slime"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_4e4e823a74b4465b",
-      "canonical_title": "The Ancient Magus' Bride",
-      "aliases": []
+      "canonical_title": "The Ancient Magus' Bride"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_6ec1184e62ee4031",
-      "canonical_title": "The Apothecary Diaries",
-      "aliases": []
+      "canonical_title": "The Apothecary Diaries"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_04a7c997ada442c4",
-      "canonical_title": "The Beginning After the End",
-      "aliases": []
+      "canonical_title": "The Beginning After the End"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_0df536e33824426b",
-      "canonical_title": "The Brilliant Healer's New Life in the Shadows",
-      "aliases": []
+      "canonical_title": "The Brilliant Healer's New Life in the Shadows"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_015cd38aa04441c8",
-      "canonical_title": "The Case Study of Vanitas",
-      "aliases": []
+      "canonical_title": "The Case Study of Vanitas"
     },
     {
-      "franchise_id": "fr_811534f68a9df863",
-      "canonical_title": "The Eminence in Shadow",
       "aliases": [
         "Kage no Jitsuryokusha ni Naritakute!",
         "陰の実力者になりたくて！"
-      ]
+      ],
+      "anilist_ids": [
+        130298
+      ],
+      "franchise_id": "fr_811534f68a9df863",
+      "canonical_title": "The Eminence in Shadow"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_30b88f589fbe4423",
-      "canonical_title": "The Great Cleric",
-      "aliases": []
+      "canonical_title": "The Great Cleric"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_d46bad76cd8747bd",
-      "canonical_title": "The Grimm Variations",
-      "aliases": []
+      "canonical_title": "The Grimm Variations"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_37d779db1bc04df6",
-      "canonical_title": "The Hidden Dungeon Only I Can Enter",
-      "aliases": []
+      "canonical_title": "The Hidden Dungeon Only I Can Enter"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ea84cbb1c1cd4406",
-      "canonical_title": "The Idhun Chronicles",
-      "aliases": []
+      "canonical_title": "The Idhun Chronicles"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_235f739912464c8b",
-      "canonical_title": "The Misfit of Demon King Academy",
-      "aliases": []
+      "canonical_title": "The Misfit of Demon King Academy"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_4350bcce83704a2d",
-      "canonical_title": "The Reincarnation Of The Strongest Exorcist In Another World",
-      "aliases": []
+      "canonical_title": "The Reincarnation Of The Strongest Exorcist In Another World"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_4875c44678bb485c",
-      "canonical_title": "The Rising of the Shield Hero",
-      "aliases": []
+      "canonical_title": "The Rising of the Shield Hero"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_e7a6acfa58464eff",
-      "canonical_title": "The Seven Deadly Sins",
-      "aliases": []
+      "canonical_title": "The Seven Deadly Sins"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_4ed8abd5a3284787",
-      "canonical_title": "The Strongest Magician in the Demon Lord's Army Was a Human",
-      "aliases": []
+      "canonical_title": "The Strongest Magician in the Demon Lord's Army Was a Human"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_43e47ef69bf548fe",
-      "canonical_title": "The Unaware Atelier Meister",
-      "aliases": []
+      "canonical_title": "The Unaware Atelier Meister"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_1a6fab5e28684556",
-      "canonical_title": "The Unwanted Undead Adventurer",
-      "aliases": []
+      "canonical_title": "The Unwanted Undead Adventurer"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_0c6abea188ab4886",
-      "canonical_title": "The Warrior Princess and the Barbaric King",
-      "aliases": []
+      "canonical_title": "The Warrior Princess and the Barbaric King"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_cf25bd4eafbd4212",
-      "canonical_title": "The Water Magician",
-      "aliases": []
+      "canonical_title": "The Water Magician"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_d75c8da3d1e24d19",
-      "canonical_title": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
-      "aliases": []
+      "canonical_title": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ad3f2375d68d4819",
-      "canonical_title": "The Wrong Way to Use Healing Magic",
-      "aliases": []
+      "canonical_title": "The Wrong Way to Use Healing Magic"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ee39e0531b9447e6",
-      "canonical_title": "Tower of God",
-      "aliases": []
+      "canonical_title": "Tower of God"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_e45dc32787074c1b",
-      "canonical_title": "Trese",
-      "aliases": []
+      "canonical_title": "Trese"
     },
     {
+      "aliases": [],
+      "anilist_ids": [
+        151040
+      ],
       "franchise_id": "fr_3648b0f8c5ed610e",
-      "canonical_title": "TRIGUN STAMPEDE",
-      "aliases": []
+      "canonical_title": "TRIGUN STAMPEDE"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_6e5b5a0bb52b478c",
-      "canonical_title": "TSUKIMICHI -Moonlit Fantasy-",
-      "aliases": []
+      "canonical_title": "TSUKIMICHI -Moonlit Fantasy-"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_ab33e0b3b7864eeb",
-      "canonical_title": "Wistoria: Wand and Sword",
-      "aliases": []
+      "canonical_title": "Wistoria: Wand and Sword"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_951c1bce9e154175",
-      "canonical_title": "Witch Hat Atelier",
-      "aliases": []
+      "canonical_title": "Witch Hat Atelier"
     },
     {
-      "franchise_id": "fr_1c8b03935686e589",
-      "canonical_title": "X-Men Series",
       "aliases": [
         "X-Men TV",
         "X-Men Series"
-      ]
+      ],
+      "anilist_ids": [],
+      "franchise_id": "fr_1c8b03935686e589",
+      "canonical_title": "X-Men Series"
     },
     {
+      "aliases": [],
+      "anilist_ids": [],
       "franchise_id": "fr_3751639985814306",
-      "canonical_title": "Yasuke",
-      "aliases": []
+      "canonical_title": "Yasuke"
     }
-  ]
+  ],
+  "excluded": [
+    {
+      "aliases": [],
+      "franchise_id": "fr_e347c5d809a34602",
+      "canonical_title": "6 Underground"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_baabbbd244544a3b",
+      "canonical_title": "Action Pack"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_01bb6c61560340e7",
+      "canonical_title": "Alien Worlds"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_efa0b19a40b0443b",
+      "canonical_title": "Ancient Apocalypse"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_935aa537892ca812",
+      "canonical_title": "Aquaman"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_7f8b512995f34cde",
+      "canonical_title": "Aquaman and the Lost Kingdom"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_6ed033e0165242d3",
+      "canonical_title": "Arnold"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_02fde2ff235f5f4c",
+      "canonical_title": "Arrow"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_63ad551130b30f06",
+      "canonical_title": "Avatar"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_b6e1880544c64a2d",
+      "canonical_title": "Avatar: The Last Airbender"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_f8455b3890fab386",
+      "canonical_title": "Batman"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_6057609a5c9ad84d",
+      "canonical_title": "Batman & Robin"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_7564806f9a525bd4",
+      "canonical_title": "Batman Begins"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_e182c214a251255d",
+      "canonical_title": "Batman Forever"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_4176a6d384a98cda",
+      "canonical_title": "Batman Returns"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_e9a3123c28d63678",
+      "canonical_title": "Batman v Superman: Dawn of Justice"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_0acc3b3d9bb477a7",
+      "canonical_title": "Batman: The Brave and the Bold"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_bd47599f78953035",
+      "canonical_title": "Birds of Prey"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_c5e3cd7f46ac4d09",
+      "canonical_title": "Black Adam"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_b714db3cd6f64205",
+      "canonical_title": "Blade"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_8896d29c2cce4f4a",
+      "canonical_title": "Blood of Zeus"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_fcf0c554f04c7ced",
+      "canonical_title": "Blue Beetle"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_b43b3ba75b5a4809",
+      "canonical_title": "Bullet Train"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_63dcc8a3adc94770",
+      "canonical_title": "Car Masters: Rust to Riches"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_8ae7bd2cfa78413d",
+      "canonical_title": "Castlevania"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_72c2b0bcd9c56226",
+      "canonical_title": "Catwoman"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_16d05f1a2fab4b21",
+      "canonical_title": "Code 8"
+    },
+    {
+      "aliases": [
+        "Constantine (2005)",
+        "Hellblazer"
+      ],
+      "franchise_id": "fr_a563993dbd9d1708",
+      "canonical_title": "Constantine"
+    },
+    {
+      "aliases": [
+        "DC Universe",
+        "DC Comics"
+      ],
+      "franchise_id": "fr_1e5c9d9768fe7fe6",
+      "canonical_title": "DC"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_6e57733e0aef473c",
+      "canonical_title": "DC Super Hero Girls"
+    },
+    {
+      "aliases": [
+        "Legends of Tomorrow"
+      ],
+      "franchise_id": "fr_566307893d15fcf5",
+      "canonical_title": "DC's Legends of Tomorrow"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_dfbb7c3cf8644fd9",
+      "canonical_title": "Devil May Cry"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_62de91a673e444ff",
+      "canonical_title": "DOTA: Dragon's Blood"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_7e282ae99797a81d",
+      "canonical_title": "Dune"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_a68db098322d4cfc",
+      "canonical_title": "Elon Musk: The Real Life Iron Man"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_3962bd6225d94f4a",
+      "canonical_title": "Fast & Furious: Spy Racers"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_fa600eaf7fe042bb",
+      "canonical_title": "Fate: The Winx Saga"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_44311d4e785d4406",
+      "canonical_title": "Five Nights at Freddy's"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_ba6e23524e1d43ec",
+      "canonical_title": "Foo Fighters: Back and Forth"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_83bfbff9db90b50b",
+      "canonical_title": "Gladiator"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_931b81d97b537cae",
+      "canonical_title": "Green Lantern"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_7838ed4324dd9c1d",
+      "canonical_title": "Green Lantern: Emerald Knights"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_fa669c7c117b6928",
+      "canonical_title": "Green Lantern: The Animated Series"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_4d50d621da654dcb",
+      "canonical_title": "Harry Potter"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_1cb00335b7ab49c3",
+      "canonical_title": "He-Man and the Masters of the Universe"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_9e11f69479f34120",
+      "canonical_title": "High Score"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_3a2b3147606c44f9",
+      "canonical_title": "Homecoming: A Film by Beyoncé"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_334145e605994e38",
+      "canonical_title": "House, M.D."
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_afc0ae3b3de94f80",
+      "canonical_title": "Iliza Shlesinger"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_7f72434e2265401d",
+      "canonical_title": "Iron Man: Armored Adventures"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_2543ff3ff23e49f2",
+      "canonical_title": "Is It Cake?"
+    },
+    {
+      "aliases": [
+        "007"
+      ],
+      "franchise_id": "fr_afc524cf7b759ba8",
+      "canonical_title": "James Bond"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_816d73ec7fb148f6",
+      "canonical_title": "Jupiter's Legacy"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_8cc57426aae246f6",
+      "canonical_title": "Jurassic Park"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_028c62314b7444d8",
+      "canonical_title": "Jurassic World: Camp Cretaceous"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_d0114fcb7cff5837",
+      "canonical_title": "Justice League"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_1fd6563cc8cbcc16",
+      "canonical_title": "Justice League Action"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_ebd8bba2c76e80a7",
+      "canonical_title": "Justice League Dark"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_ccfe09aadcb469bc",
+      "canonical_title": "Justice League: Crisis on Infinite Earths"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_ff371b971946615a",
+      "canonical_title": "Justice League: Crisis on Two Earths"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_11e8254ad12d5c0b",
+      "canonical_title": "Justice League: The Flashpoint Paradox"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_f171d444e6a25301",
+      "canonical_title": "Justice League: The New Frontier"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_9b7b92987c6416f2",
+      "canonical_title": "Justice League: War"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_42ae3b5740684ecb",
+      "canonical_title": "Justin Timberlake + The Tennessee Kids"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_d553222d3da58ec9",
+      "canonical_title": "LEGO Marvel Super Heroes"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_c26bb29909804bc6",
+      "canonical_title": "Living with Leopards"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_2996c672fb7940c5",
+      "canonical_title": "Lucifer"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_593cb1b109fb4935",
+      "canonical_title": "Lucy"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_6c958d3b7cd26b7a",
+      "canonical_title": "Man of Steel"
+    },
+    {
+      "aliases": [
+        "Marvel Universe",
+        "Marvel Entertainment"
+      ],
+      "franchise_id": "fr_ec6692891794c6e4",
+      "canonical_title": "Marvel"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_5cc87fc5e3d14166",
+      "canonical_title": "Masters of the Universe: Revelation"
+    },
+    {
+      "aliases": [
+        "Marvel Cinematic Universe Movies",
+        "MCU Films"
+      ],
+      "franchise_id": "fr_93b01e8bed4ec7e0",
+      "canonical_title": "MCU Movies"
+    },
+    {
+      "aliases": [
+        "Marvel Cinematic Universe Series",
+        "MCU TV"
+      ],
+      "franchise_id": "fr_3f8eea3124f49f5c",
+      "canonical_title": "MCU Series"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_c3d7921035bd4782",
+      "canonical_title": "Michael Jackson's This Is It"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_8c33b7fab1db66d4",
+      "canonical_title": "Middle-earth"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_b9b5c3418d2c47ff",
+      "canonical_title": "Minions: The Rise of Gru"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_0854f06caa4e56cb",
+      "canonical_title": "Mission: Impossible"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_b5413701528e4b01",
+      "canonical_title": "Money Shot: The Pornhub Story"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_29df733e37c64aac",
+      "canonical_title": "Morbius"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_596892610dd14cf1",
+      "canonical_title": "My Little Pony: A New Generation"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_e25041e00e8243d3",
+      "canonical_title": "My Little Pony: Equestria Girls"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_4fe9db71074a4eb2",
+      "canonical_title": "Mysteries of the Terracotta Warriors"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_a5ca7383ecf4dd07",
+      "canonical_title": "Once Upon a Time... The Discoverers"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_75707cf538714e1f",
+      "canonical_title": "Oppenheimer"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_27fbd48674be4a22",
+      "canonical_title": "Pacific Rim"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_c45e68e5c0a34f48",
+      "canonical_title": "Point Blank"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_a94fb4a6f6a048c8",
+      "canonical_title": "Princezna zakletá v čase"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_82c9533ee463405f",
+      "canonical_title": "Red Notice"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_44b1922d09bbe151",
+      "canonical_title": "Riddick"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_02fbf0ccf07f412a",
+      "canonical_title": "Robbie Williams"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_11fd19989eaf4be3",
+      "canonical_title": "Ruby Gillman, Teenage Kraken"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_963f993fbd7a4946",
+      "canonical_title": "Rust Valley Restorers"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_4e89c98f50504a18",
+      "canonical_title": "Secrets of the Neanderthals"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_e412f8e2c9134d76",
+      "canonical_title": "Secrets of the Saqqara Tomb"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_22ca88c4e26487ba",
+      "canonical_title": "Shazam!"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_66f55963d654039d",
+      "canonical_title": "Shazam! Fury of the Gods"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_e6b8d59cb89584a5",
+      "canonical_title": "Sherlock Holmes"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_0c0856b1fbcb4514",
+      "canonical_title": "Simon Amstell: Set Free"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_a681966160154038",
+      "canonical_title": "Skylanders Academy"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_50a88c4f2bef49b5",
+      "canonical_title": "Spider-Man"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_c08c080b5d8548f9",
+      "canonical_title": "Squid Game"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_9e5aef9c642f4ce9",
+      "canonical_title": "Star Trek: Discovery"
+    },
+    {
+      "aliases": [
+        "Hvězdné války"
+      ],
+      "franchise_id": "fr_a69ed0f464f5b978",
+      "canonical_title": "Star Wars"
+    },
+    {
+      "aliases": [
+        "Hvězdná brána"
+      ],
+      "franchise_id": "fr_9eeb670ff6af0ad1",
+      "canonical_title": "Stargate"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_210e395ba8648060",
+      "canonical_title": "Suicide Squad"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_f9f53c253351433d",
+      "canonical_title": "Supergirl"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_cba55455ab99123c",
+      "canonical_title": "Superman"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_de2e3e455c076863",
+      "canonical_title": "Superman II"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_d7a9ebe6768bf394",
+      "canonical_title": "Superman III"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_66b7bd494c0bb465",
+      "canonical_title": "Superman IV: The Quest for Peace"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_f03f000688763c3c",
+      "canonical_title": "Superman Returns"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_1b1769bfa1d12ca1",
+      "canonical_title": "Superman/Batman: Public Enemies"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_bd70877017a3b161",
+      "canonical_title": "Terminator"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_777222b682de4807",
+      "canonical_title": "The Adam Project"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_27257d5fd7d3476e",
+      "canonical_title": "The Batman"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_95cdb52a590a8e01",
+      "canonical_title": "The Big Bang Theory"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_9a5319c0ca4ca401",
+      "canonical_title": "The Dark Knight"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_c4da177e3c09f8bf",
+      "canonical_title": "The Dark Knight Rises"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_a8af592392cd421b",
+      "canonical_title": "The Dictator"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_37ef60be3543f94c",
+      "canonical_title": "The Dragon Prince"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_8e0c0b0ee497496a",
+      "canonical_title": "The Flash"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_a3f9ad26ac5748be",
+      "canonical_title": "The Hitman's Bodyguard"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_61e39c5bca694863",
+      "canonical_title": "The IT Crowd"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_64baabe4493d146f",
+      "canonical_title": "The Matrix"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_bfb2014d5d7e4c30",
+      "canonical_title": "The Shannara Chronicles"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_ef411d8f71704028",
+      "canonical_title": "The Show Must Go On: The Queen + Adam Lambert Story"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_95a6ecf0790fd789",
+      "canonical_title": "The Suicide Squad"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_7f460b5c376247d6",
+      "canonical_title": "The Umbrella Academy"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_19ffa0edb77c4268",
+      "canonical_title": "The Witcher"
+    },
+    {
+      "aliases": [
+        "Akta X",
+        "X-Files",
+        "The X Files"
+      ],
+      "franchise_id": "fr_59b480c601f83706",
+      "canonical_title": "The X-Files"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_1dfd88de4e1a4235",
+      "canonical_title": "Titans"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_4b7ec0cb92714c94",
+      "canonical_title": "Tomb Raider: The Legend of Lara Croft"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_98641769b06b7def",
+      "canonical_title": "Top Gun"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_47d7b60a145048df",
+      "canonical_title": "Transformers: Prime"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_13b2d347297c4f9c",
+      "canonical_title": "Transformers: War for Cybertron Trilogy"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_65f6d404f6bd438a",
+      "canonical_title": "Twilight of the Gods"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_6b7ea31200ae4055",
+      "canonical_title": "Ultimate Spider-Man"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_cd6c7ca9142746e0",
+      "canonical_title": "Uncharted"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_51271154766b4b34",
+      "canonical_title": "Unknown: Cosmic Time Machine"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_40001bd097d440b8",
+      "canonical_title": "Venom: Let There Be Carnage"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_77e11d18a8ea4c93",
+      "canonical_title": "Voltron: Legendary Defender"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_404d0d53f5e8cc34",
+      "canonical_title": "Watchmen"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_6b29448e8dd64b6b",
+      "canonical_title": "Wonder Woman"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_e98f13280d8b1106",
+      "canonical_title": "Wonder Woman 1984"
+    },
+    {
+      "aliases": [
+        "X-Men Films",
+        "X-Men Film Universe"
+      ],
+      "franchise_id": "fr_9196961573897331",
+      "canonical_title": "X-Men Movies"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_2c705493586b4514",
+      "canonical_title": "Yes Day"
+    },
+    {
+      "aliases": [],
+      "franchise_id": "fr_0e0ef998a8549690",
+      "canonical_title": "Zack Snyder's Justice League"
+    }
+  ],
+  "generated_at": "2026-12-02T18:50:40.153336+00:00",
+  "schema_version": 1,
+  "identity_schema_version": 2
 }

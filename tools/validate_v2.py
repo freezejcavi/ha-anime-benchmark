@@ -15,10 +15,10 @@ sys.modules[spec.name] = module
 spec.loader.exec_module(module)
 
 model = module.AffinityV2Catalog.load(package / "affinity_v2_snapshot.json")
-assert len(model.scores) == 253
-assert len([x for x in model.scores.values() if x["score"] is not None]) == 252
+assert len(model.scores) == 256
+assert len([x for x in model.scores.values() if x["score"] is not None]) == 255
 assert model.score_for("missing") is None
-assert model.snapshot_date == "2026-10-29"
+assert model.snapshot_date == "2026-12-02"
 solo = next(x for x in model.scores.values() if x["title"] == "Solo Leveling")
 assert abs(model.score_for(solo["id"]) - 103.1801) < .0001
 unscored = next(x for x in model.scores.values() if x["title"] == "The Apothecary Diaries")
@@ -50,4 +50,4 @@ blocked = model.estimate_new({
     "tags": [{"name": "Magic", "rank": 100, "isMediaSpoiler": True}],
 })
 assert blocked["rating"] is None
-print("PASS V2: 253 PROD snapshots / 252 scored / 1 deferred; proxy, missing, spoilers")
+print("PASS V2: 256 PROD snapshots / 255 scored / 1 deferred; proxy, missing, spoilers")
